@@ -8,234 +8,59 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f5f4;
-  color: #17202a;
-}
-
-header {
-  background: #17351f;
-  color: white;
-  padding: 25px 15px;
-  text-align: center;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 30px;
-}
-
-header p {
-  margin: 7px 0 0;
-  opacity: .85;
-}
-
-nav {
-  background: white;
-  padding: 10px;
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid #ddd;
-}
-
-nav button {
-  border: 0;
-  background: #e9ecea;
-  padding: 11px 16px;
-  border-radius: 9px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-nav button.active {
-  background: #17351f;
-  color: white;
-}
-
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 18px;
-}
-
-.card {
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 15px;
-  padding: 20px;
-  margin-bottom: 15px;
-}
-
-.horse {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 15px;
-  margin-top: 10px;
-}
-
-.horse.selected {
-  border: 2px solid #24733b;
-  background: #edf7ef;
-}
-
-.horse-info {
-  flex: 1;
-}
-
-.horse-name {
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.small {
-  color: #687078;
-  font-size: 14px;
-  margin-top: 5px;
-}
-
-.points {
-  font-size: 18px;
-  font-weight: bold;
-  text-align: right;
-  margin-bottom: 6px;
-}
-
-button {
-  min-height: 44px;
-  border: 0;
-  border-radius: 9px;
-  padding: 10px 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.primary {
-  background: #24733b;
-  color: white;
-}
-
-.secondary {
-  background: #e7ebe8;
-  color: #17351f;
-}
-
-.danger {
-  background: #c0392b;
-  color: white;
-}
-
-button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-
-input,
-textarea,
-select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
-  margin-top: 6px;
-  margin-bottom: 12px;
-}
-
-textarea {
-  min-height: 100px;
-}
-
-label {
-  font-weight: bold;
-}
-
-.team-count {
-  font-size: 25px;
-  font-weight: bold;
-}
-
-.message {
-  padding: 13px;
-  border-radius: 9px;
-  margin-bottom: 15px;
-  background: #eaf4ff;
-}
-
-.message.success {
-  background: #eaf8ed;
-  color: #176b2e;
-}
-
-.message.error {
-  background: #ffeaea;
-  color: #8b1e1e;
-}
-
-.leader-row {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 15px 5px;
-  border-bottom: 1px solid #eee;
-}
-
-.rank {
-  width: 40px;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.leader-name {
-  flex: 1;
-  font-weight: bold;
-}
-
-.hidden {
-  display: none;
-}
-
-@media (max-width: 600px) {
-
-  .horse {
-    align-items: flex-start;
-  }
-
-  .horse-name {
-    font-size: 17px;
-  }
-
-  nav button {
-    flex: 1;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f4;color:#17202a}
+header{background:#17351f;color:white;padding:25px 15px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:7px 0 0;opacity:.85}
+nav{background:white;padding:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #ddd}
+nav button{border:0;background:#e9ecea;padding:11px 16px;border-radius:9px;font-weight:bold;cursor:pointer}
+nav button.active{background:#17351f;color:white}
+main{max-width:900px;margin:auto;padding:18px}
+.card{background:white;border:1px solid #ddd;border-radius:15px;padding:20px;margin-bottom:15px}
+.horse{display:flex;justify-content:space-between;align-items:center;gap:15px;border:1px solid #ddd;border-radius:12px;padding:15px;margin-top:10px}
+.horse.selected{border:2px solid #24733b;background:#edf7ef}
+.horse-info{flex:1}
+.horse-name{font-size:18px;font-weight:bold}
+.small{color:#687078;font-size:14px;margin-top:5px}
+.points{font-size:18px;font-weight:bold;text-align:right;margin-bottom:6px}
+button{min-height:44px;border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer}
+.primary{background:#24733b;color:white}
+.secondary{background:#e7ebe8;color:#17351f}
+.danger{background:#c0392b;color:white}
+.warning{background:#d68910;color:white}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px;margin-top:6px;margin-bottom:12px}
+textarea{min-height:100px}
+label{font-weight:bold}
+.team-count{font-size:25px;font-weight:bold}
+.message{padding:13px;border-radius:9px;margin-bottom:15px;background:#eaf4ff}
+.message.success{background:#eaf8ed;color:#176b2e}
+.message.error{background:#ffeaea;color:#8b1e1e}
+.leader-row{display:flex;align-items:center;gap:15px;padding:15px 5px;border-bottom:1px solid #eee}
+.rank{width:40px;font-size:20px;font-weight:bold}
+.leader-name{flex:1;font-weight:bold}
+.hidden{display:none}
+.locked{background:#ffeaea;color:#8b1e1e;padding:12px;border-radius:9px;font-weight:bold;margin-bottom:15px}
+.open{background:#eaf8ed;color:#176b2e;padding:12px;border-radius:9px;font-weight:bold;margin-bottom:15px}
+.captain{border:2px solid #d4a017;background:#fffbea}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#d4a017;color:white;font-size:12px;font-weight:bold;margin-left:6px}
+@media(max-width:600px){.horse{align-items:flex-start}nav button{flex:1}}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>🏇 Grand National Fantasy</h1>
-  <p>Pick 10 horses. Earn points. Top the leaderboard.</p>
+<h1>🏇 Grand National Fantasy</h1>
+<p>Pick 10 horses. Choose your captain. Top the leaderboard.</p>
 </header>
 
 <nav>
-  <button data-page="team" class="active">My Team</button>
-  <button data-page="horses">Horses</button>
-  <button data-page="leaderboard">Leaderboard</button>
-  <button data-page="account">Account</button>
-  <button data-page="admin">Editor</button>
+<button data-page="team" class="active">My Team</button>
+<button data-page="horses">Horses</button>
+<button data-page="leaderboard">Leaderboard</button>
+<button data-page="account">Account</button>
+<button data-page="admin">Editor</button>
 </nav>
 
 <main>
@@ -243,13 +68,9 @@ label {
 <div id="message"></div>
 
 <section id="team-page"></section>
-
 <section id="horses-page" class="hidden"></section>
-
 <section id="leaderboard-page" class="hidden"></section>
-
 <section id="account-page" class="hidden"></section>
-
 <section id="admin-page" class="hidden"></section>
 
 </main>
@@ -278,52 +99,40 @@ window.supabase.createClient(
 ================================================== */
 
 let currentUser = null;
-
 let currentTeam = null;
-
 let selectedHorseIds = new Set();
-
+let captainHorseId = null;
 let horses = [];
-
 let currentPage = "team";
+let teamsLocked = false;
+let isAdmin = false;
 
 const messageBox =
 document.getElementById("message");
 
 
 /* ==================================================
-   MESSAGES
+   HELPERS
 ================================================== */
 
-function showMessage(text, type = "") {
+function escapeHtml(value){
+  return String(value ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
 
+function showMessage(text,type=""){
   messageBox.innerHTML =
   `<div class="message ${type}">
     ${escapeHtml(text)}
   </div>`;
-
 }
 
-function clearMessage() {
-
-  messageBox.innerHTML = "";
-
-}
-
-
-/* ==================================================
-   SECURITY
-================================================== */
-
-function escapeHtml(value) {
-
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-
+function clearMessage(){
+  messageBox.innerHTML="";
 }
 
 
@@ -331,38 +140,23 @@ function escapeHtml(value) {
    NAVIGATION
 ================================================== */
 
-document.querySelectorAll("nav button")
-.forEach(button => {
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",async()=>{
+    currentPage=button.dataset.page;
 
-  button.addEventListener("click", () => {
-
-    currentPage =
-    button.dataset.page;
-
-    document
-      .querySelectorAll("nav button")
-      .forEach(b =>
-        b.classList.remove("active")
-      );
+    document.querySelectorAll("nav button")
+      .forEach(b=>b.classList.remove("active"));
 
     button.classList.add("active");
 
-    document
-      .querySelectorAll("main section")
-      .forEach(section =>
-        section.classList.add("hidden")
-      );
+    document.querySelectorAll("main section")
+      .forEach(section=>section.classList.add("hidden"));
 
-    document
-      .getElementById(
-        currentPage + "-page"
-      )
+    document.getElementById(currentPage+"-page")
       .classList.remove("hidden");
 
-    renderPage();
-
+    await renderPage();
   });
-
 });
 
 
@@ -370,20 +164,64 @@ document.querySelectorAll("nav button")
    LOAD USER
 ================================================== */
 
-async function loadUser() {
+async function loadUser(){
 
-  const { data } =
+  const {data,error} =
     await supabaseClient.auth.getUser();
 
-  currentUser =
-    data.user || null;
-
-  if (currentUser) {
-
-    await loadTeam();
-
+  if(error){
+    currentUser=null;
+    return;
   }
 
+  currentUser=data.user||null;
+
+  if(currentUser){
+    await checkAdmin();
+    await loadTeam();
+  }
+}
+
+
+/* ==================================================
+   CHECK ADMIN
+================================================== */
+
+async function checkAdmin(){
+
+  isAdmin=false;
+
+  if(!currentUser) return;
+
+  const {data,error} =
+    await supabaseClient
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id",currentUser.id)
+      .maybeSingle();
+
+  if(!error && data){
+    isAdmin=true;
+  }
+}
+
+
+/* ==================================================
+   LOAD RACE SETTINGS
+================================================== */
+
+async function loadRaceSettings(){
+
+  const {data,error} =
+    await supabaseClient
+      .from("race_settings")
+      .select("teams_locked")
+      .eq("id",1)
+      .single();
+
+  if(!error && data){
+    teamsLocked=!!data.teams_locked;
+  }
 }
 
 
@@ -391,27 +229,21 @@ async function loadUser() {
    LOAD HORSES
 ================================================== */
 
-async function loadHorses() {
+async function loadHorses(){
 
-  const { data, error } =
+  const {data,error} =
     await supabaseClient
       .from("horses")
       .select("*")
-      .eq("active", true)
+      .eq("active",true)
       .order("name");
 
-  if (error) {
-
-    showMessage(
-      error.message,
-      "error"
-    );
-
+  if(error){
+    showMessage(error.message,"error");
     return;
   }
 
-  horses = data || [];
-
+  horses=data||[];
 }
 
 
@@ -419,56 +251,42 @@ async function loadHorses() {
    LOAD TEAM
 ================================================== */
 
-async function loadTeam() {
+async function loadTeam(){
 
-  if (!currentUser) return;
+  if(!currentUser) return;
 
-  const { data: team, error } =
+  const {data:team,error} =
     await supabaseClient
       .from("teams")
       .select("*")
-      .eq(
-        "user_id",
-        currentUser.id
-      )
+      .eq("user_id",currentUser.id)
       .maybeSingle();
 
-  if (error) {
-
-    showMessage(
-      error.message,
-      "error"
-    );
-
+  if(error){
+    showMessage(error.message,"error");
     return;
   }
 
-  currentTeam = team;
-
+  currentTeam=team;
   selectedHorseIds.clear();
+  captainHorseId=null;
 
-  if (team) {
+  if(team){
 
-    const { data: teamHorses } =
+    captainHorseId=team.captain_horse_id||null;
+
+    const {data:teamHorses,error:thError} =
       await supabaseClient
         .from("team_horses")
         .select("horse_id")
-        .eq(
-          "team_id",
-          team.id
-        );
+        .eq("team_id",team.id);
 
-    (teamHorses || [])
-      .forEach(row => {
-
-        selectedHorseIds.add(
-          row.horse_id
-        );
-
+    if(!thError){
+      (teamHorses||[]).forEach(row=>{
+        selectedHorseIds.add(Number(row.horse_id));
       });
-
+    }
   }
-
 }
 
 
@@ -476,54 +294,36 @@ async function loadTeam() {
    CREATE TEAM
 ================================================== */
 
-async function createTeam() {
+async function createTeam(){
 
-  if (!currentUser) {
-
-    showMessage(
-      "Please log in first.",
-      "error"
-    );
-
-    return;
-
+  if(!currentUser){
+    showMessage("Please log in first.","error");
+    return false;
   }
 
-  const input =
-    document.getElementById(
-      "team-name"
-    );
+  const input=document.getElementById("team-name");
 
-  const teamName =
-    input?.value.trim() ||
-    "My Team";
+  const teamName=
+    input?.value.trim()||"My Team";
 
-  const { data, error } =
+  const {data,error} =
     await supabaseClient
       .from("teams")
       .insert({
-        user_id:
-          currentUser.id,
-
-        team_name:
-          teamName
+        user_id:currentUser.id,
+        team_name:teamName,
+        captain_horse_id:null
       })
       .select()
       .single();
 
-  if (error) {
-
-    showMessage(
-      error.message,
-      "error"
-    );
-
-    return;
-
+  if(error){
+    showMessage(error.message,"error");
+    return false;
   }
 
-  currentTeam = data;
-
+  currentTeam=data;
+  return true;
 }
 
 
@@ -531,115 +331,93 @@ async function createTeam() {
    SAVE TEAM
 ================================================== */
 
-async function saveTeam() {
+async function saveTeam(){
 
-  if (!currentUser) {
-
+  if(teamsLocked){
     showMessage(
-      "Please log in first.",
+      "🔒 Teams are locked. You can no longer change your team.",
       "error"
     );
-
     return;
-
   }
 
-  if (selectedHorseIds.size !== 10) {
+  if(!currentUser){
+    showMessage("Please log in first.","error");
+    return;
+  }
 
+  if(selectedHorseIds.size!==10){
     showMessage(
       `You have selected ${selectedHorseIds.size}/10 horses. You need exactly 10.`,
       "error"
     );
-
     return;
-
   }
 
-  if (!currentTeam) {
-
-    await createTeam();
-
-    if (!currentTeam) return;
-
+  if(!captainHorseId || !selectedHorseIds.has(Number(captainHorseId))){
+    showMessage(
+      "Please choose one of your 10 horses as captain.",
+      "error"
+    );
+    return;
   }
 
-  const { error: deleteError } =
+  if(!currentTeam){
+    const created=await createTeam();
+    if(!created)return;
+  }
+
+  const {error:deleteError} =
     await supabaseClient
       .from("team_horses")
       .delete()
-      .eq(
-        "team_id",
-        currentTeam.id
-      );
+      .eq("team_id",currentTeam.id);
 
-  if (deleteError) {
-
-    showMessage(
-      deleteError.message,
-      "error"
-    );
-
+  if(deleteError){
+    showMessage(deleteError.message,"error");
     return;
-
   }
 
-  const rows =
-    [...selectedHorseIds]
-      .map(horseId => ({
-        team_id:
-          currentTeam.id,
+  const rows=[...selectedHorseIds].map(horseId=>({
+    team_id:currentTeam.id,
+    horse_id:horseId
+  }));
 
-        horse_id:
-          horseId
-      }));
-
-  const { error: insertError } =
+  const {error:insertError} =
     await supabaseClient
       .from("team_horses")
       .insert(rows);
 
-  if (insertError) {
-
-    showMessage(
-      insertError.message,
-      "error"
-    );
-
+  if(insertError){
+    showMessage(insertError.message,"error");
     return;
-
   }
 
-  const { error: updateError } =
+  const {error:updateError} =
     await supabaseClient
       .from("teams")
       .update({
-        confirmed: true
+        confirmed:true,
+        captain_horse_id:Number(captainHorseId)
       })
-      .eq(
-        "id",
-        currentTeam.id
-      );
+      .eq("id",currentTeam.id)
+      .eq("user_id",currentUser.id);
 
-  if (updateError) {
-
-    showMessage(
-      updateError.message,
-      "error"
-    );
-
+  if(updateError){
+    showMessage(updateError.message,"error");
     return;
-
   }
 
-  currentTeam.confirmed = true;
+  currentTeam.confirmed=true;
+  currentTeam.captain_horse_id=
+    Number(captainHorseId);
 
   showMessage(
-    "✅ Your 10 horses have been saved!",
+    "✅ Your team and captain have been saved!",
     "success"
   );
 
-  renderPage();
-
+  await renderPage();
 }
 
 
@@ -647,75 +425,55 @@ async function saveTeam() {
    SAVE TEAM NAME
 ================================================== */
 
-async function saveTeamName() {
+async function saveTeamName(){
 
-  if (!currentUser) {
-
+  if(teamsLocked){
     showMessage(
-      "Please log in first.",
+      "🔒 Teams are locked. You cannot change your team name.",
       "error"
     );
-
     return;
-
   }
 
-  if (!currentTeam) {
-
-    await createTeam();
-
-    if (!currentTeam) return;
-
+  if(!currentUser){
+    showMessage("Please log in first.","error");
+    return;
   }
 
-  const input =
-    document.getElementById(
-      "team-name"
-    );
+  if(!currentTeam){
+    const created=await createTeam();
+    if(!created)return;
+  }
 
-  if (!input) return;
+  const input=document.getElementById("team-name");
 
-  const teamName =
-    input.value.trim() ||
-    "My Team";
+  if(!input)return;
 
-  const { error } =
+  const teamName=
+    input.value.trim()||"My Team";
+
+  const {error} =
     await supabaseClient
       .from("teams")
       .update({
-        team_name:
-          teamName
+        team_name:teamName
       })
-      .eq(
-        "id",
-        currentTeam.id
-      )
-      .eq(
-        "user_id",
-        currentUser.id
-      );
+      .eq("id",currentTeam.id)
+      .eq("user_id",currentUser.id);
 
-  if (error) {
-
-    showMessage(
-      error.message,
-      "error"
-    );
-
+  if(error){
+    showMessage(error.message,"error");
     return;
-
   }
 
-  currentTeam.team_name =
-    teamName;
+  currentTeam.team_name=teamName;
 
   showMessage(
     "✅ Team name updated!",
     "success"
   );
 
-  renderPage();
-
+  await renderPage();
 }
 
 
@@ -723,46 +481,41 @@ async function saveTeamName() {
    HORSE CARD
 ================================================== */
 
-function horseCard(
-  horse,
-  showButton = true
-) {
+function horseCard(horse,showButton=true){
 
-  const selected =
-    selectedHorseIds.has(
-      horse.id
-    );
+  const selected=
+    selectedHorseIds.has(Number(horse.id));
+
+  const captain=
+    Number(captainHorseId)===Number(horse.id);
 
   return `
-
-  <div class="horse ${
-    selected ? "selected" : ""
-  }">
+  <div class="horse
+    ${selected?"selected":""}
+    ${captain?"captain":""}">
 
     <div class="horse-info">
 
       <div class="horse-name">
         ${escapeHtml(horse.name)}
+
+        ${captain
+          ? `<span class="badge">⭐ CAPTAIN</span>`
+          : ""}
       </div>
 
       <div class="small">
         Jockey:
-        ${escapeHtml(
-          horse.jockey || "TBC"
-        )}
+        ${escapeHtml(horse.jockey||"TBC")}
       </div>
 
       <div class="small">
         Trainer:
-        ${escapeHtml(
-          horse.trainer || "TBC"
-        )}
+        ${escapeHtml(horse.trainer||"TBC")}
       </div>
 
       <div class="small">
-        ${escapeHtml(
-          horse.description || ""
-        )}
+        ${escapeHtml(horse.description||"")}
       </div>
 
     </div>
@@ -770,39 +523,37 @@ function horseCard(
     <div>
 
       <div class="points">
-        ${horse.points} pts
+        ${Number(horse.points)||0} pts
       </div>
 
-      ${
-        showButton
-        ?
-        `
-        <button
-          class="${
-            selected
-            ? "secondary"
-            : "primary"
-          }"
-          data-horse="${horse.id}">
+      ${showButton ? `
 
-          ${
-            selected
-            ? "Remove"
-            : "Add"
-          }
+        <button
+          class="${selected?"secondary":"primary"}"
+          data-horse="${horse.id}"
+          ${teamsLocked?"disabled":""}>
+
+          ${selected?"Remove":"Add"}
 
         </button>
-        `
-        :
-        ""
-      }
+
+        ${selected ? `
+          <button
+            class="${captain?"warning":"secondary"}"
+            data-captain="${horse.id}"
+            style="margin-top:6px"
+            ${teamsLocked?"disabled":""}>
+
+            ${captain?"⭐ Captain":"Make Captain"}
+
+          </button>
+        `:""}
+
+      `:""}
 
     </div>
 
-  </div>
-
-  `;
-
+  </div>`;
 }
 
 
@@ -810,69 +561,101 @@ function horseCard(
    TOGGLE HORSE
 ================================================== */
 
-function toggleHorse(id) {
+function toggleHorse(id){
 
-  if (
-    selectedHorseIds.has(id)
-  ) {
+  if(teamsLocked){
+    showMessage(
+      "🔒 Teams are locked.",
+      "error"
+    );
+    return;
+  }
+
+  id=Number(id);
+
+  if(selectedHorseIds.has(id)){
 
     selectedHorseIds.delete(id);
 
-  } else {
+    if(Number(captainHorseId)===id){
+      captainHorseId=null;
+    }
 
-    if (
-      selectedHorseIds.size >= 10
-    ) {
+  }else{
 
+    if(selectedHorseIds.size>=10){
       showMessage(
         "You already have 10 horses. Remove one before adding another.",
         "error"
       );
-
       return;
-
     }
 
     selectedHorseIds.add(id);
-
   }
 
   clearMessage();
 
   renderHorses();
-
   renderTeam();
-
 }
 
 
 /* ==================================================
-   HORSE BUTTONS
+   CAPTAIN
 ================================================== */
 
-function attachHorseButtons() {
+function makeCaptain(id){
 
-  document
-    .querySelectorAll(
-      "[data-horse]"
-    )
-    .forEach(button => {
+  if(teamsLocked){
+    showMessage(
+      "🔒 Teams are locked.",
+      "error"
+    );
+    return;
+  }
 
-      button.addEventListener(
-        "click",
-        () => {
+  id=Number(id);
 
-          toggleHorse(
-            Number(
-              button.dataset.horse
-            )
-          );
+  if(!selectedHorseIds.has(id)){
+    showMessage(
+      "The captain must be one of your 10 horses.",
+      "error"
+    );
+    return;
+  }
 
-        }
-      );
+  captainHorseId=id;
 
+  showMessage(
+    "⭐ Captain selected! They will score double points.",
+    "success"
+  );
+
+  renderTeam();
+  renderHorses();
+}
+
+
+/* ==================================================
+   BUTTON EVENTS
+================================================== */
+
+function attachHorseButtons(){
+
+  document.querySelectorAll("[data-horse]")
+    .forEach(button=>{
+      button.addEventListener("click",()=>{
+        toggleHorse(Number(button.dataset.horse));
+      });
     });
 
+  document.querySelectorAll("[data-captain]")
+    .forEach(button=>{
+      button.addEventListener("click",()=>{
+        makeCaptain(Number(button.dataset.captain));
+      });
+    });
 }
 
 
@@ -880,117 +663,72 @@ function attachHorseButtons() {
    TEAM PAGE
 ================================================== */
 
-function renderTeam() {
+function renderTeam(){
 
-  const page =
-    document.getElementById(
-      "team-page"
-    );
+  const page=document.getElementById("team-page");
 
-  if (!currentUser) {
+  if(!currentUser){
 
-    page.innerHTML = `
-
+    page.innerHTML=`
       <div class="card">
-
-        <h2>
-          Welcome to Grand National Fantasy
-        </h2>
-
-        <p>
-          Create an account, then
-          choose your 10 horses.
-        </p>
-
-        <button
-          class="primary"
-          id="go-account">
-
+        <h2>Welcome to Grand National Fantasy</h2>
+        <p>Create an account, then choose your 10 horses.</p>
+        <button class="primary" id="go-account">
           Create Account
-
         </button>
+      </div>`;
 
-      </div>
-
-    `;
-
-    document
-      .getElementById(
-        "go-account"
-      )
-      ?.addEventListener(
-        "click",
-        () => {
-
-          document
-            .querySelector(
-              '[data-page="account"]'
-            )
-            .click();
-
-        }
-      );
+    document.getElementById("go-account")
+      ?.addEventListener("click",()=>{
+        document.querySelector('[data-page="account"]').click();
+      });
 
     return;
-
   }
 
-  const totalPoints =
-    [...selectedHorseIds]
-      .reduce(
-        (total, id) => {
+  const totalPoints=
+    [...selectedHorseIds].reduce((total,id)=>{
+      const horse=horses.find(h=>Number(h.id)===Number(id));
+      return total+(horse?Number(horse.points)||0:0);
+    },0);
 
-          const horse =
-            horses.find(
-              h => h.id === id
-            );
+  const remaining=10-selectedHorseIds.size;
 
-          return total +
-            (
-              horse
-              ? horse.points
-              : 0
-            );
-
-        },
-        0
-      );
-
-  const remaining =
-    10 -
-    selectedHorseIds.size;
-
-  page.innerHTML = `
+  page.innerHTML=`
 
     <div class="card">
 
-      <h2>
-        🏇 My Team
-      </h2>
+      <h2>🏇 My Team</h2>
 
-      <label>
-        Team Name
-      </label>
+      ${teamsLocked
+        ? `<div class="locked">
+            🔒 TEAMS ARE LOCKED
+            <br>
+            Your horses and captain can no longer be changed.
+           </div>`
+        : `<div class="open">
+            🟢 TEAMS ARE OPEN
+            <br>
+            You can change your horses and captain.
+           </div>`
+      }
+
+      <label>Team Name</label>
 
       <input
         id="team-name"
         type="text"
         maxlength="30"
-        value="${
-          escapeHtml(
-            currentTeam?.team_name ||
-            "My Team"
-          )
-        }"
-        placeholder="Enter your team name"
-      >
+        value="${escapeHtml(
+          currentTeam?.team_name||"My Team"
+        )}"
+        ${teamsLocked?"disabled":""}>
 
       <button
         class="secondary"
-        id="save-team-name">
-
+        id="save-team-name"
+        ${teamsLocked?"disabled":""}>
         ✏️ Save Team Name
-
       </button>
 
     </div>
@@ -1006,113 +744,86 @@ function renderTeam() {
       ">
 
         <div>
-
-          <h2>
-            Your 10 Horses
-          </h2>
-
+          <h2>Your 10 Horses</h2>
           <div class="small">
-            Choose exactly 10 horses.
+            Choose exactly 10 horses and 1 captain.
           </div>
-
         </div>
 
         <div style="text-align:center">
-
           <div class="team-count">
             ${selectedHorseIds.size}/10
           </div>
 
           <div class="small">
-            ${totalPoints} points
+            Base points: ${totalPoints}
           </div>
-
         </div>
 
       </div>
 
-
       ${
-        selectedHorseIds.size === 0
-        ?
-        `
-        <p>
-          You haven't selected any horses yet.
-          Go to <b>Horses</b> to start.
-        </p>
-        `
+        selectedHorseIds.size===0
+        ? `<p>
+            You haven't selected any horses yet.
+            Go to <b>Horses</b> to start.
+          </p>`
         :
         horses
-          .filter(h =>
-            selectedHorseIds.has(h.id)
-          )
-          .map(h =>
-            horseCard(h, false)
-          )
+          .filter(h=>selectedHorseIds.has(Number(h.id)))
+          .map(h=>horseCard(h,false))
           .join("")
       }
 
+      ${
+        captainHorseId
+        ? `<div class="open" style="margin-top:15px">
+            ⭐ Captain:
+            ${
+              escapeHtml(
+                horses.find(
+                  h=>Number(h.id)===Number(captainHorseId)
+                )?.name||"Unknown"
+              )
+            }
+            <br>
+            Captain's points will be doubled.
+           </div>`
+        : `<div class="locked" style="margin-top:15px">
+            ⚠️ You haven't chosen a captain yet.
+           </div>`
+      }
 
       <button
         class="primary"
         id="save-team"
-        style="
-          width:100%;
-          margin-top:15px;
-        ">
-
+        style="width:100%;margin-top:15px"
+        ${teamsLocked?"disabled":""}>
         💾 Save My Team
-
       </button>
 
-
-      <div
-        class="small"
-        style="
-          text-align:center;
-          margin-top:10px;
-        ">
+      <div class="small"
+        style="text-align:center;margin-top:10px">
 
         ${
-          selectedHorseIds.size === 10
+          selectedHorseIds.size===10
           ?
           "✅ You have selected all 10 horses."
           :
-          `You need ${remaining}
-           more horse${
-             remaining === 1
-             ? ""
-             : "s"
-           }.`
-
+          `You need ${remaining} more horse${
+            remaining===1?"":"s"
+          }.`
         }
 
       </div>
 
-    </div>
+    </div>`;
 
-  `;
+  document.getElementById("save-team-name")
+    ?.addEventListener("click",saveTeamName);
 
-
-  document
-    .getElementById(
-      "save-team-name"
-    )
-    ?.addEventListener(
-      "click",
-      saveTeamName
-    );
-
-
-  document
-    .getElementById(
-      "save-team"
-    )
-    ?.addEventListener(
-      "click",
-      saveTeam
-    );
-
+  document.getElementById("save-team")
+    ?.addEventListener("click",saveTeam);
 }
 
 
@@ -1120,14 +831,11 @@ function renderTeam() {
    HORSES PAGE
 ================================================== */
 
-function renderHorses() {
+function renderHorses(){
 
-  const page =
-    document.getElementById(
-      "horses-page"
-    );
+  const page=document.getElementById("horses-page");
 
-  page.innerHTML = `
+  page.innerHTML=`
 
     <div class="card">
 
@@ -1138,15 +846,10 @@ function renderHorses() {
       ">
 
         <div>
-
-          <h2>
-            Choose Your Horses
-          </h2>
-
+          <h2>Choose Your Horses</h2>
           <div class="small">
-            Pick exactly 10.
+            Pick exactly 10 and choose one captain.
           </div>
-
         </div>
 
         <div class="team-count">
@@ -1155,28 +858,26 @@ function renderHorses() {
 
       </div>
 
-      <div>
+      ${teamsLocked
+        ? `<div class="locked">
+            🔒 Teams are locked. You cannot make changes.
+           </div>`
+        : `<div class="open">
+            🟢 Teams are open.
+           </div>`
+      }
 
-        ${
-          horses.length
-          ?
-          horses
-            .map(h =>
-              horseCard(h)
-            )
-            .join("")
-          :
-          "<p>No horses available.</p>"
-        }
+      ${
+        horses.length
+        ?
+        horses.map(h=>horseCard(h)).join("")
+        :
+        "<p>No horses available.</p>"
+      }
 
-      </div>
-
-    </div>
-
-  `;
+    </div>`;
 
   attachHorseButtons();
-
 }
 
 
@@ -1184,151 +885,108 @@ function renderHorses() {
    LEADERBOARD
 ================================================== */
 
-async function renderLeaderboard() {
+async function renderLeaderboard(){
 
-  const page =
-    document.getElementById(
-      "leaderboard-page"
-    );
+  const page=document.getElementById("leaderboard-page");
 
-  page.innerHTML = `
+  page.innerHTML=`
 
     <div class="card">
 
-      <h2>
-        🏆 Leaderboard
-      </h2>
+      <h2>🏆 Leaderboard</h2>
 
       <div class="small">
-        Teams ranked by horse points.
+        Captain points are doubled.
       </div>
 
       <div id="leaderboard-list">
         Loading...
       </div>
 
-    </div>
+    </div>`;
 
-  `;
-
-
-  const { data: teams, error } =
+  const {data:teams,error} =
     await supabaseClient
       .from("teams")
       .select(`
         id,
         team_name,
         user_id,
-        team_horses(
-          horse_id
-        )
+        captain_horse_id,
+        confirmed,
+        team_horses(horse_id)
       `)
-      .eq(
-        "confirmed",
-        true
-      );
+      .eq("confirmed",true);
 
+  if(error){
 
-  if (error) {
-
-    document
-      .getElementById(
-        "leaderboard-list"
-      )
-      .innerHTML =
-      `<p>
-        ${escapeHtml(
-          error.message
-        )}
-      </p>`;
+    document.getElementById("leaderboard-list")
+      .innerHTML=
+      `<p>${escapeHtml(error.message)}</p>`;
 
     return;
-
   }
 
+  const scores=(teams||[])
+    .map(team=>{
 
-  const scores =
-    (teams || [])
-      .map(team => {
+      let score=0;
 
-        const score =
-          (team.team_horses || [])
-            .reduce(
-              (total, item) => {
+      (team.team_horses||[])
+        .forEach(item=>{
 
-                const horse =
-                  horses.find(
-                    h =>
-                      h.id ===
-                      item.horse_id
-                  );
+          const horse=horses.find(
+            h=>Number(h.id)===Number(item.horse_id)
+          );
 
-                return total +
-                  (
-                    horse
-                    ? horse.points
-                    : 0
-                  );
+          if(!horse)return;
 
-              },
-              0
-            );
+          const points=Number(horse.points)||0;
 
-        return {
-          name:
-            team.team_name ||
-            "My Team",
+          if(
+            Number(item.horse_id)===
+            Number(team.captain_horse_id)
+          ){
+            score+=points*2;
+          }else{
+            score+=points;
+          }
 
-          score
-        };
+        });
 
-      })
-      .sort(
-        (a, b) =>
-          b.score -
-          a.score
-      );
+      return{
+        name:team.team_name||"My Team",
+        score
+      };
 
+    })
+    .sort((a,b)=>b.score-a.score);
 
-  document
-    .getElementById(
-      "leaderboard-list"
-    )
-    .innerHTML =
-
+  document.getElementById("leaderboard-list")
+    .innerHTML=
     scores.length
     ?
+    scores.map((team,index)=>`
 
-    scores
-      .map(
-        (team, index) => `
+      <div class="leader-row">
 
-        <div class="leader-row">
-
-          <div class="rank">
-            #${index + 1}
-          </div>
-
-          <div class="leader-name">
-            ${escapeHtml(
-              team.name
-            )}
-          </div>
-
-          <strong>
-            ${team.score} pts
-          </strong>
-
+        <div class="rank">
+          #${index+1}
         </div>
 
-        `
-      )
-      .join("")
+        <div class="leader-name">
+          ${escapeHtml(team.name)}
+        </div>
 
+        <strong>
+          ${team.score} pts
+        </strong>
+
+      </div>
+
+    `).join("")
     :
-
     "<p>No teams yet.</p>";
-
 }
 
 
@@ -1336,160 +994,96 @@ async function renderLeaderboard() {
    ACCOUNT PAGE
 ================================================== */
 
-function renderAccount() {
+function renderAccount(){
 
-  const page =
-    document.getElementById(
-      "account-page"
-    );
+  const page=document.getElementById("account-page");
 
+  if(currentUser){
 
-  if (currentUser) {
-
-    page.innerHTML = `
+    page.innerHTML=`
 
       <div class="card">
 
-        <h2>
-          👤 Your Account
-        </h2>
+        <h2>👤 Your Account</h2>
 
         <p>
           Logged in as:
-          <b>
-            ${escapeHtml(
-              currentUser.email || ""
-            )}
-          </b>
+          <b>${escapeHtml(currentUser.email||"")}</b>
         </p>
 
-        <button
-          class="danger"
-          id="logout">
-
+        <button class="danger" id="logout">
           Log Out
-
         </button>
 
-      </div>
+      </div>`;
 
-    `;
+    document.getElementById("logout")
+      .addEventListener("click",async()=>{
 
+        await supabaseClient.auth.signOut();
 
-    document
-      .getElementById(
-        "logout"
-      )
-      .addEventListener(
-        "click",
-        async () => {
+        currentUser=null;
+        currentTeam=null;
+        selectedHorseIds.clear();
+        captainHorseId=null;
+        isAdmin=false;
 
-          await supabaseClient
-            .auth
-            .signOut();
+        showMessage(
+          "You have been logged out.",
+          "success"
+        );
 
-          currentUser = null;
-
-          currentTeam = null;
-
-          selectedHorseIds.clear();
-
-          showMessage(
-            "You have been logged out.",
-            "success"
-          );
-
-          renderPage();
-
-        }
-      );
+        await renderPage();
+      });
 
     return;
-
   }
 
-
-  page.innerHTML = `
+  page.innerHTML=`
 
     <div class="card">
 
-      <h2>
-        Create an Account
-      </h2>
+      <h2>Create an Account</h2>
 
       <p class="small">
         Your account saves your fantasy team.
       </p>
 
-      <label>
-        Email
-      </label>
+      <label>Email</label>
 
       <input
         id="email"
         type="email"
-        placeholder="you@example.com"
-      >
+        placeholder="you@example.com">
 
-      <label>
-        Password
-      </label>
+      <label>Password</label>
 
       <input
         id="password"
         type="password"
-        placeholder="At least 6 characters"
-      >
+        placeholder="At least 6 characters">
 
-      <button
-        class="primary"
-        id="signup">
-
+      <button class="primary" id="signup">
         Create Account
-
       </button>
 
     </div>
-
 
     <div class="card">
 
-      <h2>
-        Already have an account?
-      </h2>
+      <h2>Already have an account?</h2>
 
-      <button
-        class="secondary"
-        id="login">
-
+      <button class="secondary" id="login">
         Log In
-
       </button>
 
-    </div>
+    </div>`;
 
-  `;
+  document.getElementById("signup")
+    .addEventListener("click",signUp);
 
-
-  document
-    .getElementById(
-      "signup"
-    )
-    .addEventListener(
-      "click",
-      signUp
-    );
-
-
-  document
-    .getElementById(
-      "login"
-    )
-    .addEventListener(
-      "click",
-      logIn
-    );
-
+  document.getElementById("login")
+    .addEventListener("click",logIn);
 }
 
 
@@ -1497,72 +1091,45 @@ function renderAccount() {
    SIGN UP
 ================================================== */
 
-async function signUp() {
+async function signUp(){
 
-  const email =
-    document
-      .getElementById("email")
-      .value
-      .trim();
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
 
-  const password =
-    document
-      .getElementById("password")
-      .value;
-
-
-  if (
-    !email ||
-    password.length < 6
-  ) {
-
+  if(!email||password.length<6){
     showMessage(
       "Enter a valid email and a password of at least 6 characters.",
       "error"
     );
-
     return;
-
   }
 
+  const {data,error} =
+    await supabaseClient.auth.signUp({
+      email,
+      password
+    });
 
-  const { data, error } =
-    await supabaseClient
-      .auth
-      .signUp({
-        email,
-        password
-      });
-
-
-  if (error) {
-
-    showMessage(
-      error.message,
-      "error"
-    );
-
+  if(error){
+    showMessage(error.message,"error");
     return;
-
   }
 
+  currentUser=data.user;
 
-  if (data.user) {
-
-    currentUser =
-      data.user;
-
+  if(currentUser){
+    await checkAdmin();
     await loadTeam();
 
     showMessage(
-      "✅ Account created successfully!",
+      data.session
+      ? "✅ Account created successfully!"
+      : "✅ Account created! Check your email if confirmation is required.",
       "success"
     );
 
-    renderPage();
-
+    await renderPage();
   }
-
 }
 
 
@@ -1570,44 +1137,25 @@ async function signUp() {
    LOG IN
 ================================================== */
 
-async function logIn() {
+async function logIn(){
 
-  const email =
-    document
-      .getElementById("email")
-      .value
-      .trim();
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
 
-  const password =
-    document
-      .getElementById("password")
-      .value;
+  const {data,error} =
+    await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
-
-  const { data, error } =
-    await supabaseClient
-      .auth
-      .signInWithPassword({
-        email,
-        password
-      });
-
-
-  if (error) {
-
-    showMessage(
-      error.message,
-      "error"
-    );
-
+  if(error){
+    showMessage(error.message,"error");
     return;
-
   }
 
+  currentUser=data.user;
 
-  currentUser =
-    data.user;
-
+  await checkAdmin();
   await loadTeam();
 
   showMessage(
@@ -1615,71 +1163,243 @@ async function logIn() {
     "success"
   );
 
-  renderPage();
-
+  await renderPage();
 }
 
 
 /* ==================================================
-   ADMIN EDITOR
+   ADMIN ACCESS
 ================================================== */
 
-function renderAdmin() {
+function renderAdmin(){
 
-  const page =
-    document.getElementById(
-      "admin-page"
-    );
+  const page=document.getElementById("admin-page");
 
+  if(!currentUser){
 
-  page.innerHTML = `
+    page.innerHTML=`
+      <div class="card">
+        <h2>🔐 Editor</h2>
+        <p>Please log in with the administrator account.</p>
+      </div>`;
+    return;
+  }
+
+  if(!isAdmin){
+
+    page.innerHTML=`
+      <div class="card">
+        <h2>🔐 Editor</h2>
+        <div class="locked">
+          You do not have permission to access the Editor.
+        </div>
+      </div>`;
+    return;
+  }
+
+  page.innerHTML=`
 
     <div class="card">
 
-      <h2>
-        🛠️ Horse Editor
-      </h2>
+      <h2>🛠️ Race Controls</h2>
 
-      <p class="small">
-        Edit horse information and fantasy points.
-      </p>
+      ${
+        teamsLocked
+        ?
+        `<div class="locked">
+          🔴 TEAMS ARE LOCKED
+          <br>
+          Players cannot change their teams.
+        </div>`
+        :
+        `<div class="open">
+          🟢 TEAMS ARE OPEN
+          <br>
+          Players can change their teams.
+        </div>`
+      }
 
-      <label>
-        Horse
-      </label>
+      ${
+        teamsLocked
+        ?
+        `<button class="primary" id="unlock-teams">
+          🔓 Unlock All Teams
+        </button>`
+        :
+        `<button class="danger" id="lock-teams">
+          🔒 Lock All Teams
+        </button>`
+      }
+
+    </div>
+
+
+    <div class="card">
+
+      <h2>➕ Add New Horse</h2>
+
+      <label>Horse Name</label>
+      <input id="new-name" placeholder="Horse name">
+
+      <label>Jockey</label>
+      <input id="new-jockey" placeholder="Jockey">
+
+      <label>Trainer</label>
+      <input id="new-trainer" placeholder="Trainer">
+
+      <label>Starting Points</label>
+      <input id="new-points" type="number" min="0" value="0">
+
+      <label>Description</label>
+      <textarea id="new-description"
+        placeholder="Horse description"></textarea>
+
+      <button class="primary" id="add-horse">
+        ➕ Add Horse
+      </button>
+
+    </div>
+
+
+    <div class="card">
+
+      <h2>✏️ Edit Horse</h2>
+
+      <label>Horse</label>
 
       <select id="admin-horse">
 
-        ${horses
-          .map(h => `
-            <option value="${h.id}">
-              ${escapeHtml(h.name)}
-            </option>
-          `)
-          .join("")
-        }
+        ${horses.map(h=>`
+          <option value="${h.id}">
+            ${escapeHtml(h.name)}
+          </option>
+        `).join("")}
 
       </select>
 
       <div id="admin-form"></div>
 
-    </div>
+    </div>`;
 
-  `;
+  document.getElementById("lock-teams")
+    ?.addEventListener("click",()=>setTeamsLocked(true));
 
+  document.getElementById("unlock-teams")
+    ?.addEventListener("click",()=>setTeamsLocked(false));
 
-  document
-    .getElementById(
-      "admin-horse"
-    )
-    .addEventListener(
-      "change",
-      renderAdminForm
-    );
+  document.getElementById("add-horse")
+    ?.addEventListener("click",addHorse);
 
+  document.getElementById("admin-horse")
+    ?.addEventListener("change",renderAdminForm);
 
   renderAdminForm();
+}
 
+
+/* ==================================================
+   LOCK / UNLOCK TEAMS
+================================================== */
+
+async function setTeamsLocked(value){
+
+  if(!isAdmin){
+    showMessage(
+      "You do not have permission to do that.",
+      "error"
+    );
+    return;
+  }
+
+  const {error} =
+    await supabaseClient
+      .from("race_settings")
+      .update({
+        teams_locked:value
+      })
+      .eq("id",1);
+
+  if(error){
+    showMessage(error.message,"error");
+    return;
+  }
+
+  teamsLocked=value;
+
+  showMessage(
+    value
+    ? "🔒 All teams are now locked."
+    : "🔓 Teams have been unlocked.",
+    "success"
+  );
+
+  await renderPage();
+}
+
+
+/* ==================================================
+   ADD HORSE
+================================================== */
+
+async function addHorse(){
+
+  if(!isAdmin){
+    showMessage(
+      "You do not have permission to add horses.",
+      "error"
+    );
+    return;
+  }
+
+  const name=document.getElementById("new-name")
+    .value.trim();
+
+  const jockey=document.getElementById("new-jockey")
+    .value.trim();
+
+  const trainer=document.getElementById("new-trainer")
+    .value.trim();
+
+  const description=document.getElementById("new-description")
+    .value.trim();
+
+  const points=Math.max(
+    0,
+    Number(document.getElementById("new-points").value)||0
+  );
+
+  if(!name){
+    showMessage(
+      "Enter a horse name.",
+      "error"
+    );
+    return;
+  }
+
+  const {error} =
+    await supabaseClient
+      .from("horses")
+      .insert({
+        name,
+        jockey,
+        trainer,
+        description,
+        points,
+        active:true
+      });
+
+  if(error){
+    showMessage(error.message,"error");
+    return;
+  }
+
+  showMessage(
+    "✅ Horse added successfully!",
+    "success"
+  );
+
+  await loadHorses();
+  await renderPage();
 }
 
 
@@ -1687,199 +1407,107 @@ function renderAdmin() {
    ADMIN FORM
 ================================================== */
 
-function renderAdminForm() {
+function renderAdminForm(){
 
-  const select =
-    document.getElementById(
-      "admin-horse"
-    );
+  const select=document.getElementById("admin-horse");
 
-  if (!select) return;
+  if(!select)return;
 
+  const id=Number(select.value);
 
-  const id =
-    Number(select.value);
+  const horse=horses.find(h=>Number(h.id)===id);
 
+  if(!horse)return;
 
-  const horse =
-    horses.find(
-      h => h.id === id
-    );
+  document.getElementById("admin-form").innerHTML=`
 
+    <label>Horse Name</label>
 
-  if (!horse) return;
+    <input
+      id="edit-name"
+      value="${escapeHtml(horse.name)}">
 
+    <label>Jockey</label>
 
-  document
-    .getElementById(
-      "admin-form"
-    )
-    .innerHTML = `
+    <input
+      id="edit-jockey"
+      value="${escapeHtml(horse.jockey||"")}">
 
-      <label>
-        Horse Name
-      </label>
+    <label>Trainer</label>
 
-      <input
-        id="edit-name"
-        value="${escapeHtml(
-          horse.name
-        )}"
-      >
+    <input
+      id="edit-trainer"
+      value="${escapeHtml(horse.trainer||"")}">
 
+    <label>Fantasy Points</label>
 
-      <label>
-        Jockey
-      </label>
+    <input
+      id="edit-points"
+      type="number"
+      min="0"
+      value="${Number(horse.points)||0}">
 
-      <input
-        id="edit-jockey"
-        value="${escapeHtml(
-          horse.jockey || ""
-        )}"
-      >
+    <label>Description</label>
 
+    <textarea id="edit-description">${escapeHtml(
+      horse.description||""
+    )}</textarea>
 
-      <label>
-        Trainer
-      </label>
+    <button
+      class="primary"
+      id="update-horse">
 
-      <input
-        id="edit-trainer"
-        value="${escapeHtml(
-          horse.trainer || ""
-        )}"
-      >
+      💾 Save Horse
 
+    </button>`;
 
-      <label>
-        Fantasy Points
-      </label>
+  document.getElementById("update-horse")
+    .addEventListener("click",async()=>{
 
-      <input
-        id="edit-points"
-        type="number"
-        min="0"
-        value="${horse.points}"
-      >
+      if(!isAdmin)return;
 
+      const name=document.getElementById("edit-name")
+        .value.trim();
 
-      <label>
-        Description
-      </label>
+      const jockey=document.getElementById("edit-jockey")
+        .value.trim();
 
-      <textarea
-        id="edit-description"
-      >${escapeHtml(
-        horse.description || ""
-      )}</textarea>
+      const trainer=document.getElementById("edit-trainer")
+        .value.trim();
 
+      const description=document.getElementById("edit-description")
+        .value.trim();
 
-      <button
-        class="primary"
-        id="update-horse">
+      const points=Math.max(
+        0,
+        Number(document.getElementById("edit-points").value)||0
+      );
 
-        💾 Save Horse
+      const {error} =
+        await supabaseClient
+          .from("horses")
+          .update({
+            name,
+            jockey,
+            trainer,
+            description,
+            points
+          })
+          .eq("id",horse.id);
 
-      </button>
-
-    `;
-
-
-  document
-    .getElementById(
-      "update-horse"
-    )
-    .addEventListener(
-      "click",
-      async () => {
-
-        const name =
-          document
-            .getElementById(
-              "edit-name"
-            )
-            .value
-            .trim();
-
-        const jockey =
-          document
-            .getElementById(
-              "edit-jockey"
-            )
-            .value
-            .trim();
-
-        const trainer =
-          document
-            .getElementById(
-              "edit-trainer"
-            )
-            .value
-            .trim();
-
-        const description =
-          document
-            .getElementById(
-              "edit-description"
-            )
-            .value
-            .trim();
-
-        const points =
-          Math.max(
-            0,
-            Number(
-              document
-                .getElementById(
-                  "edit-points"
-                )
-                .value
-            ) || 0
-          );
-
-
-        const { error } =
-          await supabaseClient
-            .from("horses")
-            .update({
-              name,
-              jockey,
-              trainer,
-              description,
-              points
-            })
-            .eq(
-              "id",
-              horse.id
-            );
-
-
-        if (error) {
-
-          showMessage(
-            error.message,
-            "error"
-          );
-
-          return;
-
-        }
-
-
-        showMessage(
-          "✅ Horse updated!",
-          "success"
-        );
-
-
-        await loadHorses();
-
-        renderPage();
-
+      if(error){
+        showMessage(error.message,"error");
+        return;
       }
-    );
 
+      showMessage(
+        "✅ Horse updated!",
+        "success"
+      );
+
+      await loadHorses();
+      await renderPage();
+    });
 }
 
 
@@ -1887,41 +1515,30 @@ function renderAdminForm() {
    RENDER EVERYTHING
 ================================================== */
 
-function renderPage() {
+async function renderPage(){
 
   renderTeam();
-
   renderHorses();
-
   renderAccount();
-
   renderAdmin();
 
-
-  if (
-    currentPage ===
-    "leaderboard"
-  ) {
-
-    renderLeaderboard();
-
+  if(currentPage==="leaderboard"){
+    await renderLeaderboard();
   }
-
 }
 
 
 /* ==================================================
-   START APP
+   START
 ================================================== */
 
-async function start() {
+async function start(){
 
+  await loadRaceSettings();
   await loadHorses();
-
   await loadUser();
 
-  renderPage();
-
+  await renderPage();
 }
 
 
