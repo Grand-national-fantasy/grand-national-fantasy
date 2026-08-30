@@ -1,0 +1,1144 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand National Fantasy</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f5f7;
+      color: #17202a;
+    }
+
+    header {
+      background: #17351f;
+      color: white;
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      opacity: .85;
+    }
+
+    nav {
+      background: white;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      border: 0;
+      background: #eee;
+      padding: 11px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    nav button.active {
+      background: #17351f;
+      color: white;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .horse {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .horse.selected {
+      border: 2px solid #24733b;
+      background: #edf7ef;
+    }
+
+    .horse-info {
+      min-width: 0;
+    }
+
+    .horse-name {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .small {
+      color: #69727b;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .points {
+      font-weight: bold;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: #24733b;
+      color: white;
+    }
+
+    .secondary {
+      background: #e8ece9;
+      color: #17351f;
+    }
+
+    .danger {
+      background: #c0392b;
+      color: white;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    .team-count {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .leader-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 4px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .rank {
+      font-size: 20px;
+      font-weight: bold;
+      width: 35px;
+    }
+
+    .leader-name {
+      flex: 1;
+      font-weight: bold;
+    }
+
+    .message {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      background: #eaf4ff;
+    }
+
+    .error {
+      background: #ffeaea;
+      color: #8b1e1e;
+    }
+
+    .success {
+      background: #eaf8ed;
+      color: #176b2e;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .horse {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🏇 Grand National Fantasy</h1>
+  <p>Pick 10 horses. Earn points. Top the leaderboard.</p>
+</header>
+
+<nav>
+  <button data-page="team" class="active">My Team</button>
+  <button data-page="horses">Horses</button>
+  <button data-page="leaderboard">Leaderboard</button>
+  <button data-page="account">Account</button>
+  <button data-page="admin">Editor</button>
+</nav>
+
+<main>
+
+  <div id="message"></div>
+
+  <section id="team-page"></section>
+  <section id="horses-page" class="hidden"></section>
+  <section id="leaderboard-page" class="hidden"></section>
+  <section id="account-page" class="hidden"></section>
+  <section id="admin-page" class="hidden"></section>
+
+</main>
+
+<script>
+/*
+====================================================
+SUPABASE CONNECTION
+====================================================
+
+Your project URL:
+https://usckcscguwdghtdefslg.supabase.co
+
+Replace YOUR_PUBLISHABLE_KEY below with the
+publishable key from Supabase.
+*/
+
+const SUPABASE_URL =
+  "https://usckcscguwdghtdefslg.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_NMoSsSIm_44MMtgJ2hfptw_xA6JdQJJ";
+
+const supabaseClient =
+  window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+let currentUser = null;
+let currentTeam = null;
+let selectedHorseIds = new Set();
+let horses = [];
+let currentPage = "team";
+
+const messageBox = document.getElementById("message");
+
+function showMessage(text, type = "") {
+  messageBox.innerHTML =
+    `<div class="message ${type}">${escapeHtml(text)}</div>`;
+}
+
+function clearMessage() {
+  messageBox.innerHTML = "";
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    currentPage = button.dataset.page;
+
+    document.querySelectorAll("nav button")
+      .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.querySelectorAll("main section")
+      .forEach(section => section.classList.add("hidden"));
+
+    document
+      .getElementById(currentPage + "-page")
+      .classList.remove("hidden");
+
+    renderPage();
+  });
+});
+
+/* =========================
+   AUTH
+========================= */
+
+async function loadUser() {
+  const { data } = await supabaseClient.auth.getUser();
+
+  currentUser = data.user || null;
+
+  if (currentUser) {
+    await loadTeam();
+  }
+
+  renderPage();
+}
+
+/* =========================
+   HORSES
+========================= */
+
+async function loadHorses() {
+  const { data, error } = await supabaseClient
+    .from("horses")
+    .select("*")
+    .eq("active", true)
+    .order("name");
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  horses = data || [];
+}
+
+/* =========================
+   TEAM
+========================= */
+
+async function loadTeam() {
+  if (!currentUser) return;
+
+  const { data: team, error } = await supabaseClient
+    .from("teams")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  currentTeam = team;
+
+  selectedHorseIds.clear();
+
+  if (team) {
+    const { data: teamHorses } = await supabaseClient
+      .from("team_horses")
+      .select("horse_id")
+      .eq("team_id", team.id);
+
+    (teamHorses || []).forEach(row => {
+      selectedHorseIds.add(row.horse_id);
+    });
+  }
+}
+
+async function createTeam() {
+  if (!currentUser) {
+    showMessage("Please create an account or log in first.", "error");
+    return;
+  }
+
+  const teamNameInput =
+    document.getElementById("team-name");
+
+  const teamName =
+    teamNameInput?.value.trim() || "My Team";
+
+  const { data, error } = await supabaseClient
+    .from("teams")
+    .insert({
+      user_id: currentUser.id,
+      team_name: teamName
+    })
+    .select()
+    .single();
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  currentTeam = data;
+
+  showMessage("Team created!", "success");
+
+  renderPage();
+}
+
+async function saveTeam() {
+  if (!currentUser) {
+    showMessage("Please log in first.", "error");
+    return;
+  }
+
+  if (selectedHorseIds.size !== 10) {
+    showMessage("You must select exactly 10 horses.", "error");
+    return;
+  }
+
+  if (!currentTeam) {
+    await createTeam();
+
+    if (!currentTeam) return;
+  }
+
+  await supabaseClient
+    .from("team_horses")
+    .delete()
+    .eq("team_id", currentTeam.id);
+
+  const rows = [...selectedHorseIds]
+    .map(horseId => ({
+      team_id: currentTeam.id,
+      horse_id: horseId
+    }));
+
+  const { error } = await supabaseClient
+    .from("team_horses")
+    .insert(rows);
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  const { error: updateError } =
+    await supabaseClient
+      .from("teams")
+      .update({ confirmed: true })
+      .eq("id", currentTeam.id);
+
+  if (updateError) {
+    showMessage(updateError.message, "error");
+    return;
+  }
+
+  currentTeam.confirmed = true;
+
+  showMessage(
+    "Your 10-horse team has been saved!",
+    "success"
+  );
+
+  renderPage();
+}
+
+/* =========================
+   HORSE PICKING
+========================= */
+
+function toggleHorse(id) {
+  if (selectedHorseIds.has(id)) {
+    selectedHorseIds.delete(id);
+  } else {
+    if (selectedHorseIds.size >= 10) {
+      showMessage(
+        "You already have 10 horses. Remove one before adding another.",
+        "error"
+      );
+      return;
+    }
+
+    selectedHorseIds.add(id);
+  }
+
+  clearMessage();
+  renderHorses();
+  renderTeam();
+}
+
+function horseCard(horse, showButton = true) {
+  const selected =
+    selectedHorseIds.has(horse.id);
+
+  return `
+    <div class="horse ${selected ? "selected" : ""}">
+
+      <div class="horse-info">
+        <div class="horse-name">
+          ${escapeHtml(horse.name)}
+        </div>
+
+        <div class="small">
+          Jockey: ${escapeHtml(horse.jockey || "TBC")}
+        </div>
+
+        <div class="small">
+          Trainer: ${escapeHtml(horse.trainer || "TBC")}
+        </div>
+
+        <div class="small">
+          ${escapeHtml(horse.description || "")}
+        </div>
+      </div>
+
+      <div>
+        <div class="points">
+          ${horse.points} pts
+        </div>
+
+        ${
+          showButton
+            ? `
+              <button
+                class="${selected ? "secondary" : "primary"}"
+                data-horse="${horse.id}">
+                ${selected ? "Remove" : "Add"}
+              </button>
+            `
+            : ""
+        }
+      </div>
+
+    </div>
+  `;
+}
+
+function attachHorseButtons() {
+  document
+    .querySelectorAll("[data-horse]")
+    .forEach(button => {
+
+      button.addEventListener("click", () => {
+        toggleHorse(
+          Number(button.dataset.horse)
+        );
+      });
+
+    });
+}
+
+/* =========================
+   TEAM PAGE
+========================= */
+
+function renderTeam() {
+  const page =
+    document.getElementById("team-page");
+
+  if (!currentUser) {
+    page.innerHTML = `
+      <div class="card">
+        <h2>Welcome to Grand National Fantasy</h2>
+
+        <p>
+          Create an account in the Account tab,
+          then pick your 10 horses.
+        </p>
+
+        <button
+          class="primary"
+          id="go-account">
+          Create account
+        </button>
+      </div>
+    `;
+
+    document
+      .getElementById("go-account")
+      ?.addEventListener("click", () => {
+        document
+          .querySelector('[data-page="account"]')
+          .click();
+      });
+
+    return;
+  }
+
+  const totalPoints =
+    [...selectedHorseIds]
+      .reduce((total, id) => {
+        const horse =
+          horses.find(h => h.id === id);
+
+        return total +
+          (horse ? horse.points : 0);
+      }, 0);
+
+  page.innerHTML = `
+    <div class="card">
+
+      <div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap">
+
+        <div>
+          <h2>My Team</h2>
+          <div class="small">
+            ${
+              currentTeam?.team_name ||
+              "Your Fantasy Team"
+            }
+          </div>
+        </div>
+
+        <div>
+          <div class="team-count">
+            ${selectedHorseIds.size}/10
+          </div>
+          <div class="small">
+            ${totalPoints} points
+          </div>
+        </div>
+
+      </div>
+
+      ${
+        selectedHorseIds.size === 0
+          ? `
+            <p>
+              You haven't selected any horses yet.
+              Go to <b>Horses</b> to start building your team.
+            </p>
+          `
+          : horses
+              .filter(h => selectedHorseIds.has(h.id))
+              .map(h => horseCard(h, false))
+              .join("")
+      }
+
+      <button
+        class="primary"
+        id="save-team"
+        style="width:100%;margin-top:15px"
+        ${selectedHorseIds.size !== 10 ? "disabled" : ""}>
+        Save My 10 Horses
+      </button>
+
+    </div>
+  `;
+
+  document
+    .getElementById("save-team")
+    ?.addEventListener("click", saveTeam);
+}
+
+/* =========================
+   HORSES PAGE
+========================= */
+
+function renderHorses() {
+  const page =
+    document.getElementById("horses-page");
+
+  page.innerHTML = `
+    <div class="card">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+
+        <div>
+          <h2>Choose Your Horses</h2>
+          <div class="small">
+            Select exactly 10 horses.
+          </div>
+        </div>
+
+        <div class="team-count">
+          ${selectedHorseIds.size}/10
+        </div>
+
+      </div>
+
+      <div>
+        ${
+          horses.length
+            ? horses.map(h => horseCard(h)).join("")
+            : "<p>No horses have been added yet.</p>"
+        }
+      </div>
+
+    </div>
+  `;
+
+  attachHorseButtons();
+}
+
+/* =========================
+   LEADERBOARD
+========================= */
+
+async function renderLeaderboard() {
+  const page =
+    document.getElementById("leaderboard-page");
+
+  page.innerHTML = `
+    <div class="card">
+      <h2>🏆 Leaderboard</h2>
+      <p class="small">
+        Confirmed fantasy teams ranked by their horse points.
+      </p>
+      <div id="leaderboard-list">
+        Loading...
+      </div>
+    </div>
+  `;
+
+  const { data: teams, error } =
+    await supabaseClient
+      .from("teams")
+      .select(`
+        id,
+        team_name,
+        user_id,
+        team_horses(
+          horse_id
+        )
+      `)
+      .eq("confirmed", true);
+
+  if (error) {
+    document.getElementById(
+      "leaderboard-list"
+    ).innerHTML =
+      `<p>${escapeHtml(error.message)}</p>`;
+    return;
+  }
+
+  const scores = (teams || [])
+    .map(team => {
+
+      const score =
+        (team.team_horses || [])
+          .reduce((total, item) => {
+
+            const horse =
+              horses.find(
+                h => h.id === item.horse_id
+              );
+
+            return total +
+              (horse ? horse.points : 0);
+
+          }, 0);
+
+      return {
+        name: team.team_name,
+        score
+      };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  document.getElementById(
+    "leaderboard-list"
+  ).innerHTML =
+    scores.length
+      ? scores.map((team, index) => `
+          <div class="leader-row">
+            <div class="rank">
+              #${index + 1}
+            </div>
+
+            <div class="leader-name">
+              ${escapeHtml(team.name)}
+            </div>
+
+            <strong>
+              ${team.score} pts
+            </strong>
+          </div>
+        `).join("")
+      : "<p>No confirmed teams yet.</p>";
+}
+
+/* =========================
+   ACCOUNT
+========================= */
+
+function renderAccount() {
+  const page =
+    document.getElementById("account-page");
+
+  if (currentUser) {
+
+    page.innerHTML = `
+      <div class="card">
+
+        <h2>Your Account</h2>
+
+        <p>
+          Logged in as:
+          <b>${escapeHtml(currentUser.email || "")}</b>
+        </p>
+
+        <button
+          class="danger"
+          id="logout">
+          Log out
+        </button>
+
+      </div>
+    `;
+
+    document
+      .getElementById("logout")
+      .addEventListener("click", async () => {
+
+        await supabaseClient.auth.signOut();
+
+        currentUser = null;
+        currentTeam = null;
+        selectedHorseIds.clear();
+
+        showMessage(
+          "You have been logged out.",
+          "success"
+        );
+
+        renderPage();
+      });
+
+    return;
+  }
+
+  page.innerHTML = `
+    <div class="card">
+
+      <h2>Create an Account</h2>
+
+      <p class="small">
+        Your account lets us save your fantasy team.
+      </p>
+
+      <label>Email</label>
+      <input id="email" type="email"
+        placeholder="you@example.com">
+
+      <label>Password</label>
+      <input id="password" type="password"
+        placeholder="At least 6 characters">
+
+      <button
+        class="primary"
+        id="signup">
+        Create Account
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Already have an account?</h2>
+
+      <button
+        class="secondary"
+        id="login">
+        Log In
+      </button>
+
+    </div>
+  `;
+
+  document
+    .getElementById("signup")
+    .addEventListener("click", signUp);
+
+  document
+    .getElementById("login")
+    .addEventListener("click", logIn);
+}
+
+async function signUp() {
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  if (!email || password.length < 6) {
+    showMessage(
+      "Enter a valid email and a password of at least 6 characters.",
+      "error"
+    );
+    return;
+  }
+
+  const { data, error } =
+    await supabaseClient.auth.signUp({
+      email,
+      password
+    });
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  if (data.user) {
+    currentUser = data.user;
+
+    showMessage(
+      "Account created! Check your email if Supabase asks you to confirm it.",
+      "success"
+    );
+
+    await loadTeam();
+    renderPage();
+  }
+}
+
+async function logIn() {
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  currentUser = data.user;
+
+  await loadTeam();
+
+  showMessage(
+    "Logged in successfully!",
+    "success"
+  );
+
+  renderPage();
+}
+
+/* =========================
+   ADMIN EDITOR
+========================= */
+
+function renderAdmin() {
+  const page =
+    document.getElementById("admin-page");
+
+  page.innerHTML = `
+    <div class="card">
+
+      <h2>🛠️ Horse Editor</h2>
+
+      <p class="small">
+        This section is currently a development editor.
+        We will secure it properly before the final public release.
+      </p>
+
+      <label>Select Horse</label>
+
+      <select id="admin-horse">
+        ${horses.map(h => `
+          <option value="${h.id}">
+            ${escapeHtml(h.name)}
+          </option>
+        `).join("")}
+      </select>
+
+      <div id="admin-form"></div>
+
+    </div>
+  `;
+
+  document
+    .getElementById("admin-horse")
+    .addEventListener("change", renderAdminForm);
+
+  renderAdminForm();
+}
+
+function renderAdminForm() {
+  const id =
+    Number(
+      document.getElementById("admin-horse").value
+    );
+
+  const horse =
+    horses.find(h => h.id === id);
+
+  if (!horse) return;
+
+  document.getElementById(
+    "admin-form"
+  ).innerHTML = `
+
+    <label>Name</label>
+    <input id="edit-name"
+      value="${escapeHtml(horse.name)}">
+
+    <label>Jockey</label>
+    <input id="edit-jockey"
+      value="${escapeHtml(horse.jockey || "")}">
+
+    <label>Trainer</label>
+    <input id="edit-trainer"
+      value="${escapeHtml(horse.trainer || "")}">
+
+    <label>Fantasy Points</label>
+    <input id="edit-points"
+      type="number"
+      min="0"
+      max="9999"
+      value="${horse.points}">
+
+    <label>Description</label>
+    <textarea id="edit-description">${escapeHtml(horse.description || "")}</textarea>
+
+    <button
+      class="primary"
+      id="update-horse">
+      Save Horse
+    </button>
+  `;
+
+  document
+    .getElementById("update-horse")
+    .addEventListener("click", async () => {
+
+      const name =
+        document.getElementById("edit-name")
+          .value.trim();
+
+      const jockey =
+        document.getElementById("edit-jockey")
+          .value.trim();
+
+      const trainer =
+        document.getElementById("edit-trainer")
+          .value.trim();
+
+      const description =
+        document.getElementById("edit-description")
+          .value.trim();
+
+      const points =
+        Math.max(
+          0,
+          Math.min(
+            9999,
+            Number(
+              document.getElementById("edit-points").value
+            ) || 0
+          )
+        );
+
+      const { error } =
+        await supabaseClient
+          .from("horses")
+          .update({
+            name,
+            jockey,
+            trainer,
+            description,
+            points
+          })
+          .eq("id", horse.id);
+
+      if (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+
+      showMessage(
+        "Horse updated successfully.",
+        "success"
+      );
+
+      await loadHorses();
+
+      renderPage();
+    });
+}
+
+/* =========================
+   PAGE RENDER
+========================= */
+
+function renderPage() {
+  renderTeam();
+  renderHorses();
+  renderAccount();
+  renderAdmin();
+
+  if (currentPage === "leaderboard") {
+    renderLeaderboard();
+  }
+}
+
+/* =========================
+   START
+========================= */
+
+(async function start() {
+
+  await loadHorses();
+
+  await loadUser();
+
+})();
+</script>
+
+</body>
+</html>
+```
