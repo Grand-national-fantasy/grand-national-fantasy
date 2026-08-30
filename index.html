@@ -1171,91 +1171,37 @@ async function logIn(){
    ADMIN ACCESS
 ================================================== */
 
-function renderAdmin(){
+function renderAdmin() {
 
-  const page=document.getElementById("admin-page");
+  const page =
+    document.getElementById("admin-page");
 
-  if(!currentUser){
-
-    page.innerHTML=`
-      <div class="card">
-        <h2>🔐 Editor</h2>
-        <p>Please log in with the administrator account.</p>
-      </div>`;
-    return;
-  }
-
-  if(!isAdmin){
-
-    page.innerHTML=`
-      <div class="card">
-        <h2>🔐 Editor</h2>
-        <div class="locked">
-          You do not have permission to access the Editor.
-        </div>
-      </div>`;
-    return;
-  }
-
-  page.innerHTML=`
+  page.innerHTML = `
 
     <div class="card">
 
-      <h2>🛠️ Race Controls</h2>
+      <h2>📝 Home Page Editor</h2>
 
-      ${
-        teamsLocked
-        ?
-        `<div class="locked">
-          🔴 TEAMS ARE LOCKED
-          <br>
-          Players cannot change their teams.
-        </div>`
-        :
-        `<div class="open">
-          🟢 TEAMS ARE OPEN
-          <br>
-          Players can change their teams.
-        </div>`
-      }
+      <p class="small">
+        Write anything you want visitors to see on the home page.
+      </p>
 
-      ${
-        teamsLocked
-        ?
-        `<button class="primary" id="unlock-teams">
-          🔓 Unlock All Teams
-        </button>`
-        :
-        `<button class="danger" id="lock-teams">
-          🔒 Lock All Teams
-        </button>`
-      }
+      <label>
+        Home Page Text
+      </label>
 
-    </div>
+      <textarea
+        id="homepage-text"
+        placeholder="Write your home page message here..."
+        style="min-height:200px;"
+      >Loading...</textarea>
 
-
-    <div class="card">
-
-      <h2>➕ Add New Horse</h2>
-
-      <label>Horse Name</label>
-      <input id="new-name" placeholder="Horse name">
-
-      <label>Jockey</label>
-      <input id="new-jockey" placeholder="Jockey">
-
-      <label>Trainer</label>
-      <input id="new-trainer" placeholder="Trainer">
-
-      <label>Starting Points</label>
-      <input id="new-points" type="number" min="0" value="0">
-
-      <label>Description</label>
-      <textarea id="new-description"
-        placeholder="Horse description"></textarea>
-
-      <button class="primary" id="add-horse">
-        ➕ Add Horse
+      <button
+        class="primary"
+        id="save-homepage"
+        style="width:100%;"
+      >
+        💾 Save Home Page
       </button>
 
     </div>
@@ -1263,37 +1209,56 @@ function renderAdmin(){
 
     <div class="card">
 
-      <h2>✏️ Edit Horse</h2>
+      <h2>🛠️ Horse Editor</h2>
 
-      <label>Horse</label>
+      <p class="small">
+        Edit horse information and fantasy points.
+      </p>
+
+      <label>
+        Horse
+      </label>
 
       <select id="admin-horse">
 
-        ${horses.map(h=>`
-          <option value="${h.id}">
-            ${escapeHtml(h.name)}
-          </option>
-        `).join("")}
+        ${horses
+          .map(h => `
+            <option value="${h.id}">
+              ${escapeHtml(h.name)}
+            </option>
+          `)
+          .join("")
+        }
 
       </select>
 
       <div id="admin-form"></div>
 
-    </div>`;
+    </div>
 
-  document.getElementById("lock-teams")
-    ?.addEventListener("click",()=>setTeamsLocked(true));
+  `;
 
-  document.getElementById("unlock-teams")
-    ?.addEventListener("click",()=>setTeamsLocked(false));
 
-  document.getElementById("add-horse")
-    ?.addEventListener("click",addHorse);
+  document
+    .getElementById("admin-horse")
+    .addEventListener(
+      "change",
+      renderAdminForm
+    );
 
-  document.getElementById("admin-horse")
-    ?.addEventListener("change",renderAdminForm);
+
+  document
+    .getElementById("save-homepage")
+    .addEventListener(
+      "click",
+      saveHomepage
+    );
+
+
+  loadHomepageForEditor();
 
   renderAdminForm();
+
 }
 
 
