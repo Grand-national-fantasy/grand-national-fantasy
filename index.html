@@ -1407,83 +1407,109 @@ async function addHorse(){
    ADMIN FORM
 ================================================== */
 
-function renderAdminForm(){
+function renderAdminForm() {
 
-  const select=document.getElementById("admin-horse");
+  const select = document.getElementById("admin-horse");
 
-  if(!select)return;
+  if (!select) return;
 
-  const id=Number(select.value);
+  const id = Number(select.value);
 
-  const horse=horses.find(h=>Number(h.id)===id);
+  const horse = horses.find(h => h.id === id);
 
-  if(!horse)return;
+  if (!horse) return;
 
-  document.getElementById("admin-form").innerHTML=`
+  document.getElementById("admin-form").innerHTML = `
 
-    <label>Horse Name</label>
+    <label>
+      Horse Name
+    </label>
 
     <input
       id="edit-name"
-      value="${escapeHtml(horse.name)}">
+      value="${escapeHtml(horse.name)}"
+    >
 
-    <label>Jockey</label>
+    <label>
+      Jockey
+    </label>
 
     <input
       id="edit-jockey"
-      value="${escapeHtml(horse.jockey||"")}">
+      value="${escapeHtml(horse.jockey || "")}"
+    >
 
-    <label>Trainer</label>
+    <label>
+      Trainer
+    </label>
 
     <input
       id="edit-trainer"
-      value="${escapeHtml(horse.trainer||"")}">
+      value="${escapeHtml(horse.trainer || "")}"
+    >
 
-    <label>Fantasy Points</label>
+    <label>
+      Fantasy Points
+    </label>
 
     <input
       id="edit-points"
       type="number"
       min="0"
-      value="${Number(horse.points)||0}">
+      value="${horse.points}"
+    >
 
-    <label>Description</label>
+    <label>
+      Description
+    </label>
 
     <textarea id="edit-description">${escapeHtml(
-      horse.description||""
+      horse.description || ""
     )}</textarea>
 
     <button
       class="primary"
-      id="update-horse">
-
+      id="update-horse"
+      style="width:100%; margin-bottom:10px;"
+    >
       💾 Save Horse
+    </button>
 
-    </button>`;
+    <button
+      class="danger"
+      id="remove-horse"
+      style="width:100%;"
+    >
+      🗑️ Remove Horse
+    </button>
 
-  document.getElementById("update-horse")
-    .addEventListener("click",async()=>{
+  `;
 
-      if(!isAdmin)return;
+  document
+    .getElementById("update-horse")
+    .addEventListener("click", async () => {
 
-      const name=document.getElementById("edit-name")
-        .value.trim();
+      const name =
+        document.getElementById("edit-name").value.trim();
 
-      const jockey=document.getElementById("edit-jockey")
-        .value.trim();
+      const jockey =
+        document.getElementById("edit-jockey").value.trim();
 
-      const trainer=document.getElementById("edit-trainer")
-        .value.trim();
+      const trainer =
+        document.getElementById("edit-trainer").value.trim();
 
-      const description=document.getElementById("edit-description")
-        .value.trim();
+      const description =
+        document.getElementById("edit-description").value.trim();
 
-      const points=Math.max(
-        0,
-        Number(document.getElementById("edit-points").value)||0
-      );
+      const points =
+        Math.max(
+          0,
+          Number(
+            document.getElementById("edit-points").value
+          ) || 0
+        );
 
-      const {error} =
+      const { error } =
         await supabaseClient
           .from("horses")
           .update({
@@ -1493,21 +1519,59 @@ function renderAdminForm(){
             description,
             points
           })
-          .eq("id",horse.id);
+          .eq("id", horse.id);
 
-      if(error){
-        showMessage(error.message,"error");
+      if (error) {
+        showMessage(error.message, "error");
         return;
       }
 
+      showMessage("✅ Horse updated!", "success");
+
+      await loadHorses();
+
+      renderPage();
+
+    });
+
+
+  document
+    .getElementById("remove-horse")
+    .addEventListener("click", async () => {
+
+      const confirmed =
+        confirm(
+          `Remove ${horse.name} from the horse list?`
+        );
+
+      if (!confirmed) return;
+
+      const { error } =
+        await supabaseClient
+          .from("horses")
+          .update({
+            active: false
+          })
+          .eq("id", horse.id);
+
+      if (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+
+      selectedHorseIds.delete(horse.id);
+
       showMessage(
-        "✅ Horse updated!",
+        `✅ ${horse.name} has been removed.`,
         "success"
       );
 
       await loadHorses();
-      await renderPage();
+
+      renderPage();
+
     });
+
 }
 
 
